@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Personal website builder using HTML, CSS, and JavaScript — a single-page app to help users create and customize their own personal websites.",
+  "architectural_notes": [
+    "Built with plain HTML, CSS, and JavaScript (no frameworks)",
+    "Single-file or multi-file static website structure"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Wide editorial hero banner with abstract geometric shapes and warm amber-gold gradient streaks on a deep dark background, minimal and bold (site-hero-banner.dim_1200x400.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-personal-website-builder-app-where-users-can-fill-in-their-profile-details-name-bio-profile-photo-url-social-links-skills-and-projects-using-a-form-based-interface-and-see-a-live-preview-of-their-personal-website-update-in-real-time",
+      "title": "Create a personal website builder app where users can fill in their profile details (name, bio, profile photo URL, social links, skills, and projects) using a form-based interface, and see a live preview of their personal website update in real time.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-allow-users-to-export-or-copy-the-generated-html-of-their-personal-website-so-they-can-host-it-independently",
+      "title": "Allow users to export or copy the generated HTML of their personal website so they can host it independently.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-persist-the-builder-form-state-to-the-backend-so-users-can-save-their-progress-and-reload-it-in-a-future-session",
+      "title": "Persist the builder form state to the backend so users can save their progress and reload it in a future session.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-bold-modern-editorial-design-theme-dark-background-with-high-contrast-off-white-typography-accents-in-warm-amber-gold-clean-grid-layout-and-a-split-panel-ui-editor-on-the-left-live-preview-on-the-right-use-confident-large-typography-and-generous-whitespace-throughout",
+      "title": "Apply a bold, modern editorial design theme — dark background with high-contrast off-white typography, accents in warm amber/gold, clean grid layout, and a split-panel UI (editor on the left, live preview on the right). Use confident, large typography and generous whitespace throughout.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-render-the-generated-hero-banner-image-site-hero-banner-dim-1200x400-png-as-a-decorative-asset-inside-the-live-preview-panel-of-the-personal-website-template",
+      "title": "Render the generated hero banner image (site-hero-banner.dim_1200x400.png) as a decorative asset inside the live preview panel of the personal website template.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [],
+  "gameProjectType": "none",
+  "projectName": "Personal Website Builder",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

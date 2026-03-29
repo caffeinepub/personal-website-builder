@@ -1,0 +1,109 @@
+{
+  "kind": "build_request",
+  "title": "Personal Website Builder",
+  "projectName": "My Site Builder",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a personal website builder app where users can fill in their profile details (name, bio, profile photo URL, social links, skills, and projects) using a form-based interface, and see a live preview of their personal website update in real time.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "make a website of HTML , CSS and javascript for making mine personal websites to make"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can enter their name, tagline/bio, profile photo URL, and contact/social links.",
+        "User can add/remove skills as tags.",
+        "User can add/remove project entries (title, description, link).",
+        "A live preview panel renders the personal website layout based on inputs.",
+        "The preview updates immediately as the user types."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Allow users to export or copy the generated HTML of their personal website so they can host it independently.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "making mine personal websites"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A 'Copy HTML' button copies the full generated HTML string to the clipboard.",
+        "A confirmation toast or message appears after a successful copy.",
+        "The exported HTML is a self-contained page with inline CSS."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Persist the builder form state to the backend so users can save their progress and reload it in a future session.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A 'Save' button stores the current form data to the backend.",
+        "On page load, the app fetches and restores the last saved data.",
+        "A success/failure notification is shown after saving."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Apply a bold, modern editorial design theme — dark background with high-contrast off-white typography, accents in warm amber/gold, clean grid layout, and a split-panel UI (editor on the left, live preview on the right). Use confident, large typography and generous whitespace throughout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The overall color palette uses dark tones (#0f0f0f or similar), off-white text, and warm amber/gold accents.",
+        "The layout is split: editor form on the left, live website preview on the right.",
+        "Typography is bold and large for headings; clean and readable for body text.",
+        "The UI is consistent across all sections with no clashing colors or mismatched spacing."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Render the generated hero banner image (site-hero-banner.dim_1200x400.png) as a decorative asset inside the live preview panel of the personal website template.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The image is displayed within the live preview as a header/hero banner.",
+        "The image is loaded from frontend/public/assets/generated/site-hero-banner.dim_1200x400.png.",
+        "The image scales responsively within the preview container."
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must remain in a single Motoko actor in backend/main.mo.",
+    "Do not edit files under frontend/src/hooks/ or frontend/src/components/ui.",
+    "The exported HTML must be self-contained and not depend on any backend."
+  ],
+  "nonGoals": [
+    "Hosting or deploying the generated personal website on behalf of the user.",
+    "Multi-user accounts or authentication.",
+    "Template marketplace or multiple design themes.",
+    "Real-time collaboration features."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Wide editorial hero banner with abstract geometric shapes and warm amber-gold gradient streaks on a deep dark background, minimal and bold (site-hero-banner.dim_1200x400.png)"
+    ],
+    "edits": []
+  }
+}

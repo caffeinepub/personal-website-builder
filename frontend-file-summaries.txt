@@ -1,0 +1,12 @@
+{
+  "frontend/src/index.css": "Global styles with editorial dark theme using OKLCH color tokens, imports Syne (display) and Inter (body) fonts, and defines scrollbar utilities.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with Syne/Inter font families, editorial ink/cream/amber color tokens, sharp border radius, and glow shadow utilities.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching (useGetState) and saving (useSaveState) BuilderState to/from the backend canister.",
+  "frontend/src/hooks/useProfileData.ts": "Custom hook managing all profile form state (name, bio, photo, social links, skills, projects) with backend load-on-mount and CRUD helpers.",
+  "frontend/src/utils/generateHTML.ts": "Utility that generates a fully self-contained HTML string with inline CSS from ProfileData, suitable for clipboard export and independent hosting.",
+  "frontend/src/components/BuilderForm.tsx": "Controlled form component with sections for profile info, social links, skills (tag input), and projects (add/remove cards), emitting changes to parent state.",
+  "frontend/src/components/LivePreview.tsx": "Real-time preview component rendering the personal website layout with hero banner, profile, skills, and projects sections, updating instantly as props change.",
+  "frontend/src/components/ExportButton.tsx": "Button that generates the full HTML string from current profile data and copies it to the clipboard with a success/error toast notification.",
+  "frontend/src/components/SaveButton.tsx": "Button that serializes profile data into a BuilderState and persists it to the backend canister via the useSaveState mutation, with toast feedback.",
+  "frontend/src/App.tsx": "Root application component with a fixed header (Save/Export actions), split-panel layout (editor left, browser-chrome preview right), and footer with attribution."
+}

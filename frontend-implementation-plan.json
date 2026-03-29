@@ -1,0 +1,150 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Personal Website Builder - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a personal website builder app with form-based editor and live preview panel showing real-time updates as users enter profile details, skills, and projects.",
+      "acceptanceCriteria": [
+        "User can enter their name, tagline/bio, profile photo URL, and contact/social links.",
+        "User can add/remove skills as tags.",
+        "User can add/remove project entries (title, description, link).",
+        "A live preview panel renders the personal website layout based on inputs.",
+        "The preview updates immediately as the user types."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Replace the default App component with a split-panel layout: left side contains the builder form editor, right side contains the live preview panel. Set up state management for profile data (name, bio, photoURL, social links, skills array, projects array). Wire the two panels together so that state updates trigger immediate preview re-renders."
+        },
+        {
+          "path": "frontend/src/components/BuilderForm.tsx",
+          "operation": "create",
+          "description": "Create a form component with controlled inputs for name, bio/tagline, profile photo URL, and social/contact links (e.g., GitHub, LinkedIn, Twitter). Include sections for managing skills (add/remove tags) and projects (add/remove entries with title, description, and link fields). Emit onChange events to update parent state on every input change."
+        },
+        {
+          "path": "frontend/src/components/LivePreview.tsx",
+          "operation": "create",
+          "description": "Create a live preview component that receives profile data as props and renders a complete personal website layout in real time. Display the user's name as a large heading, bio as a paragraph, profile photo, social links as clickable icons/buttons, a skills section with tags, and a projects section with cards for each project entry. Ensure the preview updates instantly as props change."
+        },
+        {
+          "path": "frontend/src/hooks/useProfileData.ts",
+          "operation": "create",
+          "description": "Create a custom hook to manage profile data state (name, bio, photoURL, socialLinks, skills, projects). Provide functions to add/remove skills and projects, and to update individual fields. Return the current state and updater functions for use in the builder form."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Allow users to export or copy the generated HTML of their personal website as a self-contained page with inline CSS so they can host it independently.",
+      "acceptanceCriteria": [
+        "A 'Copy HTML' button copies the full generated HTML string to the clipboard.",
+        "A confirmation toast or message appears after a successful copy.",
+        "The exported HTML is a self-contained page with inline CSS."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ExportButton.tsx",
+          "operation": "create",
+          "description": "Create an export button component that generates a self-contained HTML document from the current profile data. The generated HTML must include inline CSS styles matching the personal website design. On click, copy the full HTML string to the clipboard using the Clipboard API and show a confirmation toast/notification message indicating success or failure."
+        },
+        {
+          "path": "frontend/src/utils/generateHTML.ts",
+          "operation": "create",
+          "description": "Create a utility function that accepts profile data (name, bio, photoURL, socialLinks, skills, projects) and returns a complete HTML string with inline CSS. The HTML should be a standalone, fully styled personal website page that can be saved and hosted independently without any external dependencies."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render the ExportButton component in the App layout, positioned prominently near the builder form or in a toolbar area. Pass the current profile data to the button so it can generate the HTML on demand."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Persist the builder form state to the backend so users can save their progress and reload it in a future session.",
+      "acceptanceCriteria": [
+        "A 'Save' button stores the current form data to the backend.",
+        "On page load, the app fetches and restores the last saved data.",
+        "A success/failure notification is shown after saving."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SaveButton.tsx",
+          "operation": "create",
+          "description": "Create a save button component that triggers a save operation. On click, serialize the current profile data and call the backend's saveState method to persist it. Show a success or failure notification toast based on the result of the operation."
+        },
+        {
+          "path": "frontend/src/hooks/useProfileData.ts",
+          "operation": "modify",
+          "description": "Extend the useProfileData hook to load saved profile data from the backend on mount by calling the getState method. Deserialize the returned BuilderState into the profile data format used by the app. If no saved state exists, initialize with default empty values."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render the SaveButton component in the App layout near the builder form or toolbar. Pass the current profile data to the button so it can be persisted on save."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Apply a bold, modern editorial design theme with dark background, high-contrast off-white typography, warm amber/gold accents, clean grid layout, and a split-panel UI with confident large typography and generous whitespace.",
+      "acceptanceCriteria": [
+        "The overall color palette uses dark tones (#0f0f0f or similar), off-white text, and warm amber/gold accents.",
+        "The layout is split: editor form on the left, live website preview on the right.",
+        "Typography is bold and large for headings; clean and readable for body text.",
+        "The UI is consistent across all sections with no clashing colors or mismatched spacing."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define global CSS variables for the editorial design theme: dark background color (#0f0f0f or similar), off-white text color (#f5f5f5 or similar), and warm amber/gold accent colors (#f59e0b, #d97706). Set base typography styles with bold, large headings and clean, readable body text. Ensure generous whitespace and high contrast throughout."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend the Tailwind theme to include the editorial design colors: dark background, off-white text, and amber/gold accents. Configure font sizes for bold, large headings and readable body text. Add custom spacing utilities to support generous whitespace and clean grid layouts."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply the editorial theme to the App layout: set the dark background color, off-white text, and amber/gold accents. Ensure the split-panel layout (editor on the left, preview on the right) is styled with consistent spacing, alignment, and responsive behavior. Use large, bold typography for section headings and clean typography for form labels and inputs."
+        },
+        {
+          "path": "frontend/src/components/BuilderForm.tsx",
+          "operation": "modify",
+          "description": "Style the builder form component using the editorial theme: dark background, off-white text, amber/gold accents for interactive elements (buttons, focus states). Use generous whitespace between form sections and inputs. Ensure typography is consistent with the theme (large headings, readable labels)."
+        },
+        {
+          "path": "frontend/src/components/LivePreview.tsx",
+          "operation": "modify",
+          "description": "Style the live preview component to match the editorial theme: dark background, off-white text, amber/gold accents for links and highlights. Use bold, large typography for the user's name and section headings. Ensure the preview layout is clean and modern with generous whitespace and a clear visual hierarchy."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Render the generated hero banner image (site-hero-banner.dim_1200x400.png) as a decorative asset inside the live preview panel of the personal website template.",
+      "acceptanceCriteria": [
+        "The image is displayed within the live preview as a header/hero banner.",
+        "The image is loaded from frontend/public/assets/generated/site-hero-banner.dim_1200x400.png.",
+        "The image scales responsively within the preview container."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LivePreview.tsx",
+          "operation": "modify",
+          "description": "Add a hero banner section at the top of the live preview component. Load and display the generated image from frontend/public/assets/generated/site-hero-banner.dim_1200x400.png. Ensure the image scales responsively within the preview container and serves as a decorative header/hero element above the user's profile content."
+        },
+        {
+          "path": "frontend/src/utils/generateHTML.ts",
+          "operation": "modify",
+          "description": "Update the HTML generation utility to include the hero banner image from frontend/public/assets/generated/site-hero-banner.dim_1200x400.png in the exported HTML. Embed the image as a base64-encoded data URI or reference it as a relative path, ensuring the exported HTML remains self-contained or includes instructions for hosting the image alongside the HTML file."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "backend/main.mo": "Motoko actor that defines data types for a builder app (pages, widgets, data providers, transformations) and exposes save/get/list endpoints to persist per-principal BuilderState in a map.",
+  "feature_evidence.json": "Feature evidence report mapping five product features (form builder, HTML export, state persistence, design theme, hero banner) to their implementing source files and test IDs.",
+  "frontend-file-summaries.txt": "JSON document providing one-sentence summaries of each frontend source file, serving as a quick reference for the project's frontend structure.",
+  "frontend/index.css": "Tailwind base stylesheet defining OKLCH CSS custom properties for light and dark color themes including background, foreground, chart, and sidebar tokens.",
+  "frontend/index.html": "Minimal HTML entry point titled 'Personal Website Builder' that mounts the React app at the #root div via main.tsx.",
+  "frontend/src/App.tsx": "Root React component rendering a fixed header with Save/Export actions and a split-panel layout with a scrollable editor form on the left and a live preview panel on the right.",
+  "frontend/src/components/BuilderForm.tsx": "Controlled form component with sections for profile info, tagline, bio, photo URL, social links, skills (tag input with Enter/comma), and projects (add/remove cards).",
+  "frontend/src/components/ExportButton.tsx": "Button component that generates a self-contained HTML string from the current profile and copies it to the clipboard, showing success or error toast notifications.",
+  "frontend/src/components/LivePreview.tsx": "Renders a live preview of the user's portfolio profile, displaying a hero banner, avatar, name, tagline, bio, social links, skills, and projects using data from the ProfileData type.",
+  "frontend/src/components/SaveButton.tsx": "A save button component that serializes the current ProfileData and persists it to the backend via the useSaveState mutation, showing loading state and toast notifications on success or failure.",
+  "frontend/src/hooks/useActor.ts": "Custom hook that creates and returns an ICP backend actor using the current Internet Identity, recreating it when the identity changes and invalidating dependent queries accordingly.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides an InternetIdentityProvider and useInternetIdentity hook for managing ICP Internet Identity authentication, including login, logout, and identity state tracking via AuthClient.",
+  "frontend/src/hooks/useProfileData.ts": "Manages local ProfileData state with CRUD operations for fields, social links, skills, and projects, and syncs initial data from the backend on mount via useGetState.",
+  "frontend/src/hooks/useQueries.ts": "Defines React Query hooks useGetState and useSaveState for fetching and persisting BuilderState to/from the ICP backend actor.",
+  "frontend/src/index.css": "Global CSS file that imports Google Fonts, configures Tailwind, and defines an editorial dark theme with OKLCH CSS custom properties for colors, typography, and scrollbar utilities.",
+  "frontend/src/main.tsx": "Application entry point that mounts the React app wrapped with QueryClientProvider and InternetIdentityProvider.",
+  "frontend/src/utils/generateHTML.ts": "Generates a complete standalone HTML portfolio page as a string from ProfileData, including embedded CSS styling, hero banner, profile info, skills, projects, and social links.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration for the frontend, defining dark mode, custom fonts (Syne, Inter), an extended color palette using oklch variables (including editorial amber/ink/cream tokens), border radii, and plugins for typography, container queries, and animations.",
+  "project_state.json": "Project state metadata describing a Personal Website Builder SPA with features for live preview, HTML export, backend persistence, editorial dark/amber design theme, and a hero banner image requirement."
+}

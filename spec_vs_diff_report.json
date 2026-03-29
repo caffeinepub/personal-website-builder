@@ -1,0 +1,30 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-01T05:56:05.696Z",
+  "summary": "The diff implements all five requirements with good coverage. REQ-1 through REQ-5 are all addressed: form-based editor, live preview, copy HTML, backend save/load, editorial design theme, and hero banner image. All acceptance criteria appear to be met based on the diff evidence. No significant missing requirements or hallucinated features were identified.",
+  "missing_requirements": [],
+  "hallucinated_features": [],
+  "confidence": 0.92,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/BuilderForm.tsx",
+    "frontend/src/components/ExportButton.tsx",
+    "frontend/src/components/LivePreview.tsx",
+    "frontend/src/components/SaveButton.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useProfileData.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/generateHTML.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
